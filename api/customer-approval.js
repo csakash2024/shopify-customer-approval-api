@@ -30,10 +30,15 @@ export default async function handler(req, res) {
   );
 
   if (!response.ok) {
-    console.error("Supabase error:", await response.text());
-    return res.status(500).json({ error: "Database error" });
-  }
+  const errorText = await response.text();
 
+  console.error("Supabase error:", errorText);
+
+  return res.status(500).json({
+    error: "Database error",
+    details: errorText
+  });
+}
   const rows = await response.json();
 
   if (rows.length === 0) {
